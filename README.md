@@ -16,7 +16,8 @@ Bu deponun amacı "hangi model daha zeki" tartışmasından ziyade; **"hangi mod
 3. [Uç Nokta (Edge AI) ve Gömülü Sistemler](#-uç-nokta-edge-ai-ve-gömülü-sistemler)
 4. [Kuantalama (Quantization) ve Optimizasyon](#-kuantalama-ve-optimizasyon)
 5. [Orkestrasyon ve Çıkarım Motorları](#-orkestrasyon-ve-çıkarım-motorları)
-6. [Katkıda Bulunma](#-katkıda-bulunma)
+6. [Örnek Uygulamalar](#-örnek-uygulamalar)
+7. [Katkıda Bulunma](#-katkıda-bulunma)
 
 ---
 
@@ -26,9 +27,10 @@ Ağırlıkları (weights) topluluğa açık olan ve yerel donanımlarda (on-prem
 
 | Model Ailesi | Geliştirici | Mimari Tipi | Parametre Seçenekleri | Bağlam (Context) | Min. VRAM (4-bit/GGUF) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Llama 3 / 3.1** | Meta | Dense Transformer | 8B, 70B, 400B | 8k - 128k | ~6 GB (8B için) |
-| **Mixtral** | Mistral AI | Sparse MoE (Uzmanların Karışımı) | 8x7B, 8x22B | 64k | ~24 GB (8x7B için) |
-| **Qwen 2.5** | Alibaba | Dense Transformer | 0.5B - 72B | 128k | ~4 GB (1.5B için) |
+| **[Llama 3 / 3.1](modeller/llama3.md)** | Meta | Dense Transformer | 8B, 70B, 400B | 8k - 128k | ~6 GB (8B için) |
+| **[Mixtral](modeller/mixtral.md)** | Mistral AI | Sparse MoE (Uzmanların Karışımı) | 8x7B, 8x22B | 64k | ~24 GB (8x7B için) |
+| **[Qwen 2.5](modeller/qwen2_5.md)** | Alibaba | Dense Transformer | 0.5B - 72B | 128k | ~4 GB (1.5B için) |
+| **[DeepSeek-R1](modeller/deepseek_r1.md)** | DeepSeek | Seyrek MoE / Distilled | 1.5B - 671B | 128k | ~1.2 GB (1.5B için) |
 | **Command R+** | Cohere | RAG Odaklı | 104B | 128k | ~64 GB (Çift 3090) |
 
 > **💡 Mimari Not:** Mixtral gibi *MoE (Mixture of Experts)* modelleri, toplam parametre sayısı yüksek olsa da her token için (inference sırasında) sadece belirli "uzman" ağları aktif ettiğinden, aynı boyuttaki standart (Dense) bir modele göre çok daha hızlı çalışır ancak VRAM'de tüm modeli tutmak zorundadır.
@@ -54,7 +56,7 @@ Otonom sistemlerde, robotik kontrol birimlerinde ve mobil cihazlarda (Raspberry 
 | Model | Boyut | Optimizasyon Odağı | Hedef Donanım |
 | :--- | :--- | :--- | :--- |
 | **Phi-3 (Mini/Small)** | 3.8B / 7B | Mantıksal yürütme (Yüksek kaliteli sentetik veri) | Mobil CPU'lar, Edge GPU'lar |
-| **Gemma 2** | 2B / 9B | Uç cihazlarda hafif asistan görevleri | Yerel PC, IoT Cihazları |
+| **[Gemma 2](modeller/gemma2.md)** | 2B / 9B | Uç cihazlarda hafif asistan görevleri | Yerel PC, IoT Cihazları |
 | **Qwen Mobile** | 0.5B - 1.5B | Düşük gecikmeli robotik komut işleme (Python/C++) | Raspberry Pi, RK3588 |
 
 ---
@@ -65,9 +67,9 @@ Modelleri standart 16-bit (FP16) yerine daha düşük hassasiyetle (4-bit, 8-bit
 
 | Format | Çıkarım Motoru | Öncelikli Kullanım Senaryosu |
 | :--- | :--- | :--- |
-| **GGUF** | llama.cpp (C/C++) | CPU / GPU Hibrit çalışma, Mac M-Serisi, Kısıtlı VRAM |
-| **AWQ / GPTQ** | vLLM / TensorRT | Salt GPU (VRAM'e sığan modeller), Yüksek verimli sunucular |
-| **EXL2** | ExLlamaV2 | Yüksek hızlı yerel tüketici GPU'ları (Örn: RTX 3090 / 4090) |
+| **[GGUF](kuantalama/gguf.md)** | llama.cpp (C/C++) | CPU / GPU Hibrit çalışma, Mac M-Serisi, Kısıtlı VRAM |
+| **[AWQ / GPTQ](kuantalama/awq_gptq.md)** | vLLM / TensorRT | Salt GPU (VRAM'e sığan modeller), Yüksek verimli sunucular |
+| **[EXL2](kuantalama/exl2.md)** | ExLlamaV2 | Yüksek hızlı yerel tüketici GPU'ları (Örn: RTX 3090 / 4090) |
 
 ---
 
@@ -75,9 +77,20 @@ Modelleri standart 16-bit (FP16) yerine daha düşük hassasiyetle (4-bit, 8-bit
 
 Bir LLM'in ham model dosyasını (weights) alıp onu bir API'a veya sohbet arayüzüne dönüştüren sistemler. C++ tabanlı motorlar özellikle düşük seviye kontrol gerektiren otonom projeler için kritiktir.
 
-*   **[llama.cpp](https://github.com/ggerganov/llama.cpp):** Saf C/C++ ile yazılmış, bağımlılıkları sıfıra indiren ve CPU optimizasyonu (Apple Metal, AVX) mükemmel olan motor.
-*   **[vLLM](https://github.com/vllm-project/vllm):** Python tabanlı, *PagedAttention* mimarisi sayesinde üretim (production) sunucularında saniyede binlerce token üretebilen yüksek verimli motor.
+*   **[llama.cpp](https://github.com/ggerganov/llama.cpp) ([Detaylı Rehber](orkestrasyon/llama_cpp.md)):** Saf C/C++ ile yazılmış, bağımlılıkları sıfıra indiren ve CPU optimizasyonu (Apple Metal, AVX) mükemmel olan motor.
+*   **[vLLM](https://github.com/vllm-project/vllm) ([Detaylı Rehber](orkestrasyon/vllm.md)):** Python tabanlı, *PagedAttention* mimarisi sayesinde üretim (production) sunucularında saniyede binlerce token üretebilen yüksek verimli motor.
 *   **[Ollama](https://github.com/ollama/ollama):** Arka planda llama.cpp kullanan, Docker benzeri bir yapıyla tek komutta yerel model çalıştırmayı sağlayan araç.
+
+---
+
+## 💻 Örnek Uygulamalar
+
+Yerel modelleri farklı motorlar ve API'lar ile koşturmak için hazır Python kod örnekleri:
+
+*   **[llama_cpp_ornek.py](ornekler/llama_cpp_ornek.py):** `llama-cpp-python` kütüphanesi ile yerel GGUF formatındaki modellerden akışlı çıkarım.
+*   **[ollama_ornek.py](ornekler/ollama_ornek.py):** Yerel Ollama API'si üzerinden akışlı sohbet çıkarımı.
+*   **[vllm_ornek.py](ornekler/vllm_ornek.py):** `vLLM` kütüphanesi ile toplu (batch) çıkarım örneği.
+*   **[deepseek_r1_ornek.py](ornekler/deepseek_r1_ornek.py):** DeepSeek-R1 akıl yürütme modelinin yerel çıkarımı ve yeşil renkli düşünme süreci terminal çıktısı.
 
 ---
 
