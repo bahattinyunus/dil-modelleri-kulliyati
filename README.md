@@ -31,7 +31,7 @@ Ağırlıkları (weights) topluluğa açık olan ve yerel donanımlarda (on-prem
 | **[Mixtral](modeller/mixtral.md)** | Mistral AI | Sparse MoE (Uzmanların Karışımı) | 8x7B, 8x22B | 64k | ~24 GB (8x7B için) |
 | **[Qwen 2.5](modeller/qwen2_5.md)** | Alibaba | Dense Transformer | 0.5B - 72B | 128k | ~4 GB (1.5B için) |
 | **[DeepSeek-R1](modeller/deepseek_r1.md)** | DeepSeek | Seyrek MoE / Distilled | 1.5B - 671B | 128k | ~1.2 GB (1.5B için) |
-| **Command R+** | Cohere | RAG Odaklı | 104B | 128k | ~64 GB (Çift 3090) |
+| **[Command R / R+](modeller/command_r.md)** | Cohere | RAG ve Araç Odaklı | 35B, 104B | 128k | ~20 GB (35B için) |
 
 > **💡 Mimari Not:** Mixtral gibi *MoE (Mixture of Experts)* modelleri, toplam parametre sayısı yüksek olsa da her token için (inference sırasında) sadece belirli "uzman" ağları aktif ettiğinden, aynı boyuttaki standart (Dense) bir modele göre çok daha hızlı çalışır ancak VRAM'de tüm modeli tutmak zorundadır.
 
@@ -55,7 +55,7 @@ Otonom sistemlerde, robotik kontrol birimlerinde ve mobil cihazlarda (Raspberry 
 
 | Model | Boyut | Optimizasyon Odağı | Hedef Donanım |
 | :--- | :--- | :--- | :--- |
-| **Phi-3 (Mini/Small)** | 3.8B / 7B | Mantıksal yürütme (Yüksek kaliteli sentetik veri) | Mobil CPU'lar, Edge GPU'lar |
+| **[Phi-3 / Phi-4](modeller/phi.md)** | 3.8B - 14B | Mantıksal yürütme (Yüksek kaliteli sentetik veri) | Mobil CPU'lar, Edge GPU'lar |
 | **[Gemma 2](modeller/gemma2.md)** | 2B / 9B | Uç cihazlarda hafif asistan görevleri | Yerel PC, IoT Cihazları |
 | **Qwen Mobile** | 0.5B - 1.5B | Düşük gecikmeli robotik komut işleme (Python/C++) | Raspberry Pi, RK3588 |
 
@@ -79,7 +79,8 @@ Bir LLM'in ham model dosyasını (weights) alıp onu bir API'a veya sohbet aray�
 
 *   **[llama.cpp](https://github.com/ggerganov/llama.cpp) ([Detaylı Rehber](orkestrasyon/llama_cpp.md)):** Saf C/C++ ile yazılmış, bağımlılıkları sıfıra indiren ve CPU optimizasyonu (Apple Metal, AVX) mükemmel olan motor.
 *   **[vLLM](https://github.com/vllm-project/vllm) ([Detaylı Rehber](orkestrasyon/vllm.md)):** Python tabanlı, *PagedAttention* mimarisi sayesinde üretim (production) sunucularında saniyede binlerce token üretebilen yüksek verimli motor.
-*   **[Ollama](https://github.com/ollama/ollama):** Arka planda llama.cpp kullanan, Docker benzeri bir yapıyla tek komutta yerel model çalıştırmayı sağlayan araç.
+*   **[Ollama](https://github.com/ollama/ollama) ([Detaylı Rehber](orkestrasyon/ollama.md)):** Arka planda llama.cpp kullanan, Docker benzeri bir yapıyla tek komutta yerel model çalıştırmayı sağlayan araç.
+*   **[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) ([Detaylı Rehber](orkestrasyon/tensorrt_llm.md)):** NVIDIA'nın GPU tabanlı, Triton Inference Server entegrasyonuyla sunulan kurumsal düzeyde en yüksek performanslı çıkarım motoru.
 
 ---
 
@@ -91,6 +92,7 @@ Yerel modelleri farklı motorlar ve API'lar ile koşturmak için hazır Python k
 *   **[ollama_ornek.py](ornekler/ollama_ornek.py):** Yerel Ollama API'si üzerinden akışlı sohbet çıkarımı.
 *   **[vllm_ornek.py](ornekler/vllm_ornek.py):** `vLLM` kütüphanesi ile toplu (batch) çıkarım örneği.
 *   **[deepseek_r1_ornek.py](ornekler/deepseek_r1_ornek.py):** DeepSeek-R1 akıl yürütme modelinin yerel çıkarımı ve yeşil renkli düşünme süreci terminal çıktısı.
+*   **[ollama_sdk_ornek.py](ornekler/ollama_sdk_ornek.py):** Ollama API'si ile JSON Schema tabanlı yapılandırılmış çıktı (Structured Output) ve yerel Python fonksiyonlarını tetikleyen araç çağırma (Tool Calling) örneği.
 
 ---
 
