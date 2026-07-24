@@ -1,5 +1,7 @@
 # 📚 Dil Modelleri Külliyatı
 
+![Dil Modelleri Külliyatı Banner](assets/banner.jpg)
+
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Mimari: C++ & Python](https://img.shields.io/badge/Ekosistem-C%2B%2B_%7C_Python-blue.svg)]()
 [![Güncellenme: 2026](https://img.shields.io/badge/Durum-G%C3%BCncel-success.svg)]()
