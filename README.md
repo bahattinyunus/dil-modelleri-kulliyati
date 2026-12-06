@@ -104,3 +104,7 @@ Bu külliyatı büyütmek için PR (Pull Request) göndermek isterseniz, lütfen
 
 **İletişim & Sistem Mimarisi Tartışmaları:**  
 [GitHub: @arch-yunus](https://github.com/arch-yunus)
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
