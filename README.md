@@ -105,10 +105,12 @@ Bu külliyatı büyütmek için PR (Pull Request) göndermek isterseniz, lütfen
 **İletişim & Sistem Mimarisi Tartışmaları:**  
 [GitHub: @arch-yunus](https://github.com/arch-yunus)
 
+---
+
 <!-- ARAT-DYNAMICS-BRAND -->
 <p align="center">
   <a href="https://github.com/ARAT-DYNAMICS">
-    <img src="https://img.shields.io/badge/ARAT_DYNAMICS-AI%20%26%20MACHINE%20LEARNING-7C3AED?style=for-the-badge" alt="AI & Machine Learning" />
+    <img src="https://img.shields.io/badge/ARAT_DYNAMICS-SOFTWARE%20%26%20OPEN%20SOURCE-111827?style=for-the-badge" alt="Arat Dynamics" />
   </a>
 </p>
 
